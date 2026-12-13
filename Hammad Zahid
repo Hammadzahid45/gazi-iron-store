@@ -1,0 +1,15 @@
+import streamlit as st
+
+st.set_page_config(page_title="Ghazi Iron Store", page_icon="🏗️")
+
+st.title("🏗️ GHAZI IRON STORE")
+st.write("Building Materials Billing, Stock & Khata")
+
+customer = st.text_input("Customer Name")
+item = st.selectbox("Item", ["Pakcem Cement", "Ecocem Cement", "Sarya", "Bajri", "Rait"])
+qty = st.number_input("Quantity", min_value=1, value=1)
+rate = st.number_input("Rate (PKR)", min_value=1, value=1400)
+
+if st.button("Calculate Bill"):
+    total = qty * rate
+    st.success(f"Customer: {customer or 'Walk-in'} | Total Bill: Rs. {total:,}")
